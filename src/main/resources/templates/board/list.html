@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게시판</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f5f6fa; color: #333; }
+        .container { max-width: 900px; margin: 40px auto; padding: 0 16px; }
+        h1 { font-size: 1.8rem; margin-bottom: 24px; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; }
+        .search-box { display: flex; gap: 8px; flex: 1; }
+        .search-box input { flex: 1; padding: 8px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.9rem; }
+        .btn { display: inline-block; padding: 8px 18px; border-radius: 6px; font-size: 0.9rem; text-decoration: none; cursor: pointer; border: none; }
+        .btn-primary { background: #3498db; color: #fff; }
+        .btn-primary:hover { background: #2980b9; }
+        .btn-secondary { background: #95a5a6; color: #fff; }
+        .btn-secondary:hover { background: #7f8c8d; }
+        table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 6px rgba(0,0,0,.08); }
+        thead { background: #3498db; color: #fff; }
+        th, td { padding: 12px 16px; text-align: left; font-size: 0.9rem; }
+        tbody tr { border-bottom: 1px solid #eee; }
+        tbody tr:last-child { border-bottom: none; }
+        tbody tr:hover { background: #f0f8ff; }
+        td a { color: #2c3e50; text-decoration: none; }
+        td a:hover { color: #3498db; text-decoration: underline; }
+        .empty { text-align: center; padding: 40px; color: #999; }
+        .num { width: 60px; text-align: center; }
+        .date { width: 160px; color: #888; }
+        .author { width: 100px; }
+        .result-info { font-size: 0.85rem; color: #888; margin-bottom: 10px; }
+        .pagination { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 24px; flex-wrap: wrap; }
+        .pagination button {
+            padding: 7px 13px; border-radius: 6px; font-size: 0.88rem;
+            border: 1px solid #ddd; background: #fff; color: #333; cursor: pointer;
+        }
+        .pagination button:hover { background: #3498db; color: #fff; border-color: #3498db; }
+        .pagination button.active { background: #3498db; color: #fff; border-color: #3498db; font-weight: bold; }
+        .pagination button:disabled { color: #bbb; background: #f9f9f9; cursor: default; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>게시판</h1>
+
+    <div class="toolbar">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="제목, 내용, 작성자 검색...">
+            <button class="btn btn-primary" onclick="search()">검색</button>
+            <button class="btn btn-secondary" id="resetBtn" style="display:none" onclick="reset()">초기화</button>
+        </div>
+        <a href="/board/new" class="btn btn-primary">글쓰기</a>
+    </div>
+
+    <div class="result-info" id="resultInfo"></div>
+
+    <table>
+        <thead>
+            <tr>
+                <th class="num">번호</th>
+                <th>제목</th>
+                <th class="author">작성자</th>
+                <th class="date">작성일</th>
+            </tr>
+        </thead>
+        <tbody id="postList"></tbody>
+    </table>
+
+    <div class="pagination" id="pagination"></div>
+</div>
+
+<script src="/js/board.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${post.id != null} ? '게시글 수정' : '게시글 작성'">게시글 작성</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f5f6fa; color: #333; }
+        .container { max-width: 700px; margin: 40px auto; padding: 0 16px; }
+        h1 { font-size: 1.6rem; margin-bottom: 24px; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .card { background: #fff; border-radius: 10px; box-shadow: 0 1px 6px rgba(0,0,0,.08); padding: 32px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: #555; }
+        input[type="text"], textarea {
+            width: 100%; padding: 10px 12px; border: 1px solid #ddd;
+            border-radius: 6px; font-size: 0.95rem; font-family: inherit;
+            transition: border-color .2s;
+        }
+        input[type="text"]:focus, textarea:focus { outline: none; border-color: #3498db; }
+        textarea { resize: vertical; min-height: 200px; }
+        .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; }
+        .btn { display: inline-block; padding: 10px 22px; border-radius: 6px; font-size: 0.9rem; text-decoration: none; cursor: pointer; border: none; }
+        .btn-primary { background: #3498db; color: #fff; }
+        .btn-primary:hover { background: #2980b9; }
+        .btn-secondary { background: #ecf0f1; color: #555; }
+        .btn-secondary:hover { background: #d5dbdb; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 th:text="${post.id != null} ? '게시글 수정' : '게시글 작성'">게시글 작성</h1>
+    <div class="card">
+        <form th:action="${action}" th:object="${post}" method="post">
+            <div class="form-group">
+                <label for="title">제목</label>
+                <input type="text" id="title" th:field="*{title}" placeholder="제목을 입력하세요" required>
+            </div>
+            <div class="form-group">
+                <label for="author">작성자</label>
+                <input type="text" id="author" th:field="*{author}" placeholder="작성자명을 입력하세요">
+            </div>
+            <div class="form-group">
+                <label for="content">내용</label>
+                <textarea id="content" th:field="*{content}" placeholder="내용을 입력하세요"></textarea>
+            </div>
+            <div class="actions">
+                <a href="/board" class="btn btn-secondary">취소</a>
+                <button type="submit" class="btn btn-primary"
+                        th:text="${post.id != null} ? '수정 완료' : '등록'">등록</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

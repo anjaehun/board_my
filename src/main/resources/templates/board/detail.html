@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${post.title}">게시글</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f5f6fa; color: #333; }
+        .container { max-width: 900px; margin: 40px auto; padding: 0 16px; }
+        .card { background: #fff; border-radius: 10px; box-shadow: 0 1px 6px rgba(0,0,0,.08); overflow: hidden; }
+        .card-header { padding: 24px 28px; border-bottom: 1px solid #eee; }
+        .card-header h2 { font-size: 1.4rem; color: #2c3e50; margin-bottom: 10px; }
+        .meta { display: flex; gap: 20px; font-size: 0.83rem; color: #888; }
+        .card-body { padding: 28px; min-height: 200px; line-height: 1.8; font-size: 0.95rem; white-space: pre-wrap; }
+        .card-footer { padding: 16px 28px; border-top: 1px solid #eee; display: flex; gap: 10px; }
+        .btn { display: inline-block; padding: 8px 18px; border-radius: 6px; font-size: 0.9rem; text-decoration: none; cursor: pointer; border: none; }
+        .btn-secondary { background: #ecf0f1; color: #555; }
+        .btn-secondary:hover { background: #d5dbdb; }
+        .btn-primary { background: #3498db; color: #fff; }
+        .btn-primary:hover { background: #2980b9; }
+        .btn-danger { background: #e74c3c; color: #fff; }
+        .btn-danger:hover { background: #c0392b; }
+        .back { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="back">
+        <a href="/board" class="btn btn-secondary">← 목록</a>
+    </div>
+    <div class="card">
+        <div class="card-header">
+            <h2 th:text="${post.title}"></h2>
+            <div class="meta">
+                <span>작성자: <strong th:text="${post.author}"></strong></span>
+                <span>작성일: <span th:text="${#temporals.format(post.createdAt, 'yyyy-MM-dd HH:mm')}"></span></span>
+                <span th:if="${post.updatedAt != post.createdAt}">수정일: <span th:text="${#temporals.format(post.updatedAt, 'yyyy-MM-dd HH:mm')}"></span></span>
+            </div>
+        </div>
+        <div class="card-body" th:text="${post.content}"></div>
+        <div class="card-footer">
+            <a th:href="@{/board/{id}/edit(id=${post.id})}" class="btn btn-primary">수정</a>
+            <form th:action="@{/board/{id}/delete(id=${post.id})}" method="post" style="display:inline"
+                  onsubmit="return confirm('정말 삭제하시겠습니까?')">
+                <button type="submit" class="btn btn-danger">삭제</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
